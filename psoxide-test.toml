@@ -19,8 +19,11 @@ map = "link.map"
 # The ordering file the ship link followed (`make ship-order`: the searched layout placed on the
 # unordered first link), with its .placed sidecar beside it.
 order = "nitroxide.order"
-# The searched layout; the gate build's greedy copy (pgo/nitroxide-gate.layout) is not shipped.
+exe = "nitroxide.exe"
+# The searched layout (`psoxide-test layout`; PGO_VARIANT=off is the unordered first link); the gate
+# build's greedy copy (pgo/nitroxide-gate.layout) is not shipped and not searched.
 layout_files = ["pgo/nitroxide.layout"]
+unordered_env = { PGO_VARIANT = "off" }
 
 # The gate disc: fixed seed and the state receipts (`make gate-disc`), what the journeys and the
 # smoke play; `make gate-disc` also locates the state blocks in its exe (build/gate-symbols.txt).
@@ -33,8 +36,8 @@ disc = "NitroXide.cue"
 map = "link.map"
 # The gate build links pgo/nitroxide-gate.layout, the greedy counts collected on the shipping
 # build; the gate build adds the receipts feature, so the functions that carry receipts differ
-# (2 of 138 in the layout).
-layout_files = ["pgo/nitroxide-gate.layout"]
+# (2 of 138 in the layout). It is not named in layout_files: the layout search places only the
+# ship layout, and this greedy copy has no traced window (the journeys' goldens are captured on it).
 bind_min = 99.9
 bind_reason = "the receipts feature changes 2 of the layout's 138 functions in the gate build"
 

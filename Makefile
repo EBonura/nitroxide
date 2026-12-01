@@ -305,8 +305,12 @@ ship-order:
 	$(MAKE) --no-print-directory compile PGO_VARIANT=off
 	cp "$(EXE)" "$(ORDER_OUT)/first.exe"
 	cp "$$(/bin/ls -t "$(PGO_MAPS)"/*.map | head -1)" "$(ORDER_OUT)/first.map"
+# An unordered link (psoxide-test layout's first link sets PGO_VARIANT without +order) writes
+# no ordering file: there is no layout to place.
+ifneq (,$(findstring +order,$(PGO_VARIANT)))
 	PSOXIDE="$(PSOXIDE)" $(PGO) place "$(PGO_LAYOUT)" "$(ORDER_OUT)/first.map" "$(ORDER_OUT)/first.exe" \
 		"$(PSOXIDE)/sdk/psoxide.ld" "$(ORDER_OUT)/nitroxide.order"
+endif
 
 # The game plays six tracks of XA-ADPCM music (game/src/music.rs). The cooked
 # files are committed in game/assets/music/ (MUSIC1.XA, MUSIC2.XA, the pack
