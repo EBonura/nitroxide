@@ -117,6 +117,9 @@ and [the car notes](#car-models).
 | Start | begin / restart / pause |
 | Select | the controls page, from the title or the pause menu |
 
+In split screen, either player can pause, resume and navigate the controls
+page. Swapping the views keeps each controller paired with its car.
+
 The same list is in the game: press Select on the title screen or in the pause
 menu. The left stick is analog, and in the air it is proportional: a quarter of
 a stick turns the car a quarter as hard.

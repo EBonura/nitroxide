@@ -92,6 +92,9 @@ op = "lt"
 value = 0
 signed = true
 [[step]]
+# Port 2 must be able to open the menu as well as drive it. The camera
+# checks below fail if Start was ignored and the swap never happened.
+port = 2
 press = ["start"]
 hold = 4
 wait = 8

@@ -1528,7 +1528,7 @@ impl NitroXide {
 
     /// One tick of the goal replay. The sim does not move: the replay plays its
     /// own recording. Holding X for a second skips straight to the kickoff.
-    fn update_replay(&mut self, ctx: &mut Ctx) {
+    fn update_replay(&mut self, ctx: &Ctx) {
         let skipped = self.step_skip(ctx);
         let Some(mut replay) = self.replay else {
             return;
@@ -1559,11 +1559,8 @@ impl NitroXide {
     }
 
     /// One tick of the hold-X-to-skip ring, on either pad in a two-player game:
-    /// true on the tick it completes. Reads the second pad afresh.
-    fn step_skip(&mut self, ctx: &mut Ctx) -> bool {
-        if self.two_player {
-            ctx.refresh_second_pad();
-        }
+    /// true on the tick it completes. Use the match's sample for both pads.
+    fn step_skip(&mut self, ctx: &Ctx) -> bool {
         let two = self.two_player;
         let held = ctx.is_held_for(0, button::CROSS) || (two && ctx.is_held_for(1, button::CROSS));
         let pressed =
@@ -2876,24 +2873,29 @@ impl Scene for NitroXide {
             }
             self.sweep = None;
         }
+        // Poll once before dispatching any match input. Polling again for
+        // driving or skipping would consume port 2's button edges.
+        let shared = self.phase == Phase::Play && self.two_player;
+        if shared {
+            ctx.refresh_second_pad();
+        }
+        let menu_pressed = |b| ctx.just_pressed(b) || (shared && ctx.just_pressed_for(1, b));
         // The controls page owns the pad while it is up, whichever menu opened
         // it. SELECT opens it from the title and from the pause menu (the
         // settings panel and the card question keep their own pads), so no
         // existing row moved to make room for it.
         if let Some(page) = self.controls {
             self.idle = 0;
-            if ctx.just_pressed(button::LEFT) && page > 0 {
+            if menu_pressed(button::LEFT) && page > 0 {
                 self.controls = Some(page - 1);
                 audio::ui(audio::Ui::Move);
-            } else if ctx.just_pressed(button::RIGHT)
-                && usize::from(page) + 1 < CONTROLS_PAGES.len()
-            {
+            } else if menu_pressed(button::RIGHT) && usize::from(page) + 1 < CONTROLS_PAGES.len() {
                 self.controls = Some(page + 1);
                 audio::ui(audio::Ui::Move);
-            } else if ctx.just_pressed(button::CROSS)
-                || ctx.just_pressed(button::CIRCLE)
-                || ctx.just_pressed(button::START)
-                || ctx.just_pressed(button::SELECT)
+            } else if menu_pressed(button::CROSS)
+                || menu_pressed(button::CIRCLE)
+                || menu_pressed(button::START)
+                || menu_pressed(button::SELECT)
             {
                 self.controls = None;
                 audio::ui(audio::Ui::Back);
@@ -2924,7 +2926,7 @@ impl Scene for NitroXide {
             Phase::Play => self.paused && self.pause_ready() && self.settings.is_none(),
             _ => false,
         };
-        if menu_open && ctx.just_pressed(button::SELECT) {
+        if menu_open && menu_pressed(button::SELECT) {
             self.controls = Some(0);
             audio::ui(audio::Ui::Open);
             return;
@@ -3127,35 +3129,27 @@ impl Scene for NitroXide {
             // The panel is building in or breaking up: it takes no input.
             Phase::Play if self.paused && !self.pause_ready() => {}
             Phase::Play if self.paused => {
-                // Port 2 keeps being polled while held, so the pause menu can
-                // be driven from either seat. Whoever called it is usually the
-                // one who wants to change something.
-                if self.two_player {
-                    ctx.refresh_second_pad();
-                }
                 let rows = self.pause_rows();
-                let p2 = |b: u16| self.two_player && ctx.just_pressed_for(1, b);
                 // An open settings panel owns both pads until it is closed.
-                // The edges are collected up front because the closure holds
-                // a borrow the handler's `&mut self` cannot share.
+                let up = menu_pressed(button::UP);
+                let down = menu_pressed(button::DOWN);
+                let cross = menu_pressed(button::CROSS);
+                let back = menu_pressed(button::CIRCLE);
+                let start = menu_pressed(button::START);
                 if self.settings.is_some() {
-                    let up = ctx.just_pressed(button::UP) || p2(button::UP);
-                    let down = ctx.just_pressed(button::DOWN) || p2(button::DOWN);
-                    let left = ctx.just_pressed(button::LEFT) || p2(button::LEFT);
-                    let right = ctx.just_pressed(button::RIGHT) || p2(button::RIGHT);
-                    let cross = ctx.just_pressed(button::CROSS) || p2(button::CROSS);
-                    let back = ctx.just_pressed(button::CIRCLE)
-                        || p2(button::CIRCLE)
-                        || ctx.just_pressed(button::START)
-                        || p2(button::START);
-                    self.settings_input(up, down, left, right, cross, back, ctx.sim_tick.as_u32());
+                    let left = menu_pressed(button::LEFT);
+                    let right = menu_pressed(button::RIGHT);
+                    self.settings_input(
+                        up,
+                        down,
+                        left,
+                        right,
+                        cross,
+                        back || start,
+                        ctx.sim_tick.as_u32(),
+                    );
                     return;
                 }
-                let up = ctx.just_pressed(button::UP) || p2(button::UP);
-                let down = ctx.just_pressed(button::DOWN) || p2(button::DOWN);
-                let cross = ctx.just_pressed(button::CROSS) || p2(button::CROSS);
-                let back = ctx.just_pressed(button::CIRCLE) || p2(button::CIRCLE);
-                let start = ctx.just_pressed(button::START) || p2(button::START);
                 let tick = ctx.sim_tick.as_u32();
                 // A question is up: Yes or No, and nothing else.
                 if let Some(ask) = self.pause_confirm {
@@ -3232,7 +3226,7 @@ impl Scene for NitroXide {
                     self.update_replay(ctx);
                     return;
                 }
-                if ctx.just_pressed(button::START) {
+                if menu_pressed(button::START) {
                     audio::stop_all();
                     audio::ui(audio::Ui::Open);
                     self.paused = true;
@@ -3262,9 +3256,6 @@ impl Scene for NitroXide {
                 let input = Self::read_pad(&actions, deadzone, &ctx.pad, &ctx.pad_prev);
                 let was_celebrating = self.sim.goal_freeze > 0;
                 if self.two_player {
-                    // The engine context owns both samples, but port 2 stays
-                    // opt-in so solo play pays no second SIO transaction.
-                    ctx.refresh_second_pad();
                     if ctx.just_pressed_for(1, button::TRIANGLE) {
                         self.ball_cam[1] = !self.ball_cam[1];
                     }
