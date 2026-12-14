@@ -1,5 +1,5 @@
 name = "nitroxide-two-player-reassignment"
-title = "NitroXide: normal two-player match, celebration, results and return"
+title = "NitroXide: two-player camera swap, overtime and return"
 disc = ["build/gate/NitroXide.cue"]
 pad = "dualshock"
 symbols = ["build/gate-symbols.txt"]
@@ -12,7 +12,7 @@ wait = 440
 press = ["cross"]
 hold = 4
 wait = 120
-# Up wraps the initial car row to the rule row. Right moves default 5:00 to two-player.
+# Up wraps the initial car row to the rule row. Two left presses select a one-minute match.
 [[step]]
 press = ["up"]
 hold = 4
@@ -64,6 +64,19 @@ hold = 20
 [[step]]
 checkpoint = "both-players-driving"
 golden = false
+# Locate P1 by its blue body. P2 paint differs across builds.
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 80, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+min_count = 50
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 202, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+max_count = 30
 [[step.assert]]
 kind = "ram"
 sym = "NITRO_GATE_STATE"
@@ -139,6 +152,19 @@ hold = 20
 [[step]]
 checkpoint = "port-one-drives-blue-after-swap"
 golden = false
+# After swapping, P1 must appear below the divider and leave the upper view.
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 80, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+max_count = 30
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 202, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+min_count = 50
 [[step.assert]]
 kind = "ram"
 sym = "NITRO_GATE_STATE"
