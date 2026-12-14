@@ -80,3 +80,35 @@ psoxide-gate run tests/sfx-match.toml --no-hw
 ```
 
 They use ordinary pad input and read-only shipping observables, like the rest, and need the no-music gate disc from `make gate-disc`.
+
+## Split-screen frame timing
+
+Use the shipping disc to measure the same 480 fields of two-player action.
+The timed workload in `pgo/split-action.toml` starts from cold boot and
+holds both controllers to a fixed schedule so slow frames stay in the sample.
+The game must reach the kickoff and show exhaust behind both cars. A neutral
+second controller after kickoff should fail the lower exhaust check alone.
+The state-driven checks for seat ownership are in the separate reassignment test.
+
+From the repository root, run
+
+```sh
+psoxide-gate run pgo/split-action.toml --no-hw --hardware real --jobs 1 --tick-log split-action.csv --out split-report
+awk -F, '
+NR > 1 && $2 == 918 { start=$4 }
+NR > 1 && $7 == 1 {
+    if ($2 > 918) { flips++; intervals[$2-last]++ }
+    last=$2
+}
+END {
+    if (!start || $2 != 1398 || !flips) exit 1
+    seconds=($4-start)/33868800
+    printf "%d flips, %.2f FPS, %.2f ms per frame\n",flips,flips/seconds,1000*seconds/flips
+    for (i in intervals) print i " fields",intervals[i]
+}' split-action.csv
+```
+
+Check that both cars are driving at field 918 and the three drift checkpoints
+are at fields 1078, 1238 and 1398 before comparing disc hashes. For a different
+disc, supply its path with `--disc`. The two-player cap is one frame every two
+fields. The audio check detects silence only.
