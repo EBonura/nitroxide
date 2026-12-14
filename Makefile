@@ -274,8 +274,7 @@ PGO_GATE_LAYOUT = $(ROOT)/pgo/nitroxide-gate.layout
 # keeps the table when the SDK grows (see NOTES). So the shipping build links
 # `off+order`; regenerate the layout with `make pgo-order FRONTEND=x` after
 # any change to the code the gameplay runs (`apply` stops below 98% bound).
-# Measure the updated car renderer without the old placement.
-PGO_VARIANT ?= off
+PGO_VARIANT ?= off+order
 
 # Guest code names no 64-bit integer and no float. The two files are host tests that the sim
 # declares under #[cfg(test)]; the scanner reads files, not cfg, so they are exempt by name.
