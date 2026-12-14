@@ -1,8 +1,10 @@
-NitroXide (PSX)  -  v0.6.1
+NitroXide (PSX)  -  v0.6.2
 ==========================
 
 A Rocket League-style rocket-car soccer game for the original PlayStation:
 drive, boost and score against the CPU, or with a friend in split-screen.
+New in 0.6.2, the game prepares car geometry at load time to reduce the work
+needed to draw each car in both solo and split-screen matches.
 New in 0.6.1: NitroXide runs on the PSoXide scene core: the same disc boots on its own
 or from the PSoXide demo disc's launcher, and the "Built with PSoXide" splash plays only when
 it is the disc's first program.

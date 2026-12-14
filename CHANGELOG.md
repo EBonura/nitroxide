@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2 | 2026-12-14
+
+- Precompute vertex offsets when loading cars and reuse the view transform.
+- Check both controllers and camera assignments during split-screen testing.
+
 ## 0.6.1 | 2026-11-25
 
 - Runs on the PSoXide scene core (SDK 80d432926e69): the same program boots on its own disc or
