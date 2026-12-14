@@ -4226,7 +4226,8 @@ o ebe3e549e301b143 79 80069e0c <psx_sfx::mixer::Mixer<5>>::update::<nitroxide::a
 o d4e334fee4feceab 341 80069f48 <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::resolved_focus @nitroxide
 o c912a17eaeaa4b1b 20 8006a49c core::result::unwrap_failed
 o b0b9b81059f19de4 123 8006a4ec <nitroxide::draw::Builder>::fx_sprite
-o cae03ca1e8c65f1f 176 8006a6d8 <&u16 as core::fmt::Debug>::fmt @nitroxide
+o e56fbaaeceb1cd01 145 8006a6d8 <psx_gpu::gpu::Gpu>::new
+o e265ae432e13c8e4 31 8006a91c __psx_rt_flush_i_cache
 o c0c74ba250b814d9 2434 8006a998 nitroxide::audio::update
 o f3eba7e9736ea832 301 8006cfa0 <nitroxide::NitroXide>::update_victory
 o a2b661d78efcc9a0 101 8006d454 <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::adjust_option @nitroxide
