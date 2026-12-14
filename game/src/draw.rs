@@ -4172,7 +4172,18 @@ static mut CAR_NORMAL_XY: [[u32; CAR_SLOT_VERTS]; CAR_SLOTS] = [[0; CAR_SLOT_VER
 static mut CAR_NORMAL_Z: [[i16; CAR_SLOT_VERTS]; CAR_SLOTS] = [[0; CAR_SLOT_VERTS]; CAR_SLOTS];
 /// How many of those entries each model actually filled.
 static mut CAR_VERT_COUNT: [u16; CAR_SLOTS] = [0; CAR_SLOTS];
-/// Triangle indices, decoded the same way and for the same reason: `Mesh::face`
+// Pack byte offsets into CAR_PROJ once at decode. This saves three
+// index-by-12 calculations per triangle, including every back face.
+const CAR_LIT_BYTES: u32 = core::mem::size_of::<CarLit>() as u32;
+const _: () = assert!(CAR_SLOT_VERTS * (CAR_LIT_BYTES as usize) <= 65536);
+
+#[inline]
+fn car_face_offsets(a: u16, b: u16, c: u16) -> [u32; 2] {
+    let offset = |i: u16| i as u32 * CAR_LIT_BYTES;
+    [offset(a) | (offset(b) << 16), offset(c)]
+}
+
+/// Triangle offsets, decoded the same way and for the same reason: `Mesh::face`
 /// rebuilds three `u16` from six `lbu` behind a stride branch, once per face
 /// per car per view. Two words a face, `a | b << 16` and `c`: three halfword
 /// loads were three main-RAM stalls, this is two.
@@ -4209,7 +4220,7 @@ fn decode_car_geometry(blob: &[u8], which: usize) {
         if ia as usize >= count || ib as usize >= count || ic as usize >= count {
             continue;
         }
-        unsafe { CAR_FACES[which][kept] = [ia as u32 | (ib as u32) << 16, ic as u32] };
+        unsafe { CAR_FACES[which][kept] = car_face_offsets(ia, ib, ic) };
         kept += 1;
     }
     unsafe { CAR_FACE_COUNT[which] = kept as u16 };
@@ -4517,28 +4528,23 @@ fn submit_car_faces<'a>(
     let mut n = 0usize;
     let mut first: *mut TriGouraud = core::ptr::null_mut();
     let (mut lo, mut hi) = (u32::MAX, 0u32);
-    // Every face index is below the mesh's vertex count, which `projected`
-    // covers: `decode_car_geometry` drops any face that is not, once at
-    // boot, and `draw_cars` passes no faces if fewer vertices were
-    // projected. Checking all three again on every face of every frame was
-    // nine instructions of the loop that runs most.
-    debug_assert!(faces.iter().take(CAR_FACE_CAP).all(|f| {
-        [f[0] & 0xffff, f[0] >> 16, f[1]]
-            .iter()
-            .all(|&i| (i as usize) < projected.len())
-    }));
-    for face in faces.iter().take(CAR_FACE_CAP) {
-        let (a, b, c) = unsafe {
-            (
-                projected.get_unchecked((face[0] & 0xffff) as usize),
-                projected.get_unchecked((face[0] >> 16) as usize),
-                projected.get_unchecked(face[1] as usize),
-            )
-        };
+    // SAFETY: decode_car_geometry checks all three indices against the
+    // vertex count before packing. Each offset is a multiple of CarLit's
+    // size and fits u16 by the slot bound above. Both draw calls skip
+    // submission if the projected slice is shorter than that count.
+    let corner = |offset: u32| {
+        debug_assert_eq!(offset % CAR_LIT_BYTES, 0);
+        debug_assert!((offset as usize) < core::mem::size_of_val(projected));
+        unsafe { &*projected.as_ptr().byte_add(offset as usize) }
+    };
+    for &[ab, c] in faces.iter().take(CAR_FACE_CAP) {
+        let (a, b, c) = (corner(ab & 0xffff), corner(ab >> 16), corner(c));
         if car_back_facing(a, b, c) {
             continue;
         }
-        let depth = ((a.sz + b.sz + c.sz) as i32 / 3).clamp(0, 0xffff) as u32;
+        // All projection paths mask SZ to 16 bits. The sum fits u32
+        // and the average is already in the sortable 0..=65535 range.
+        let depth = (a.sz + b.sz + c.sz) / 3;
         // Word for word what `TriGouraud::new` builds from the unpacked
         // corners: the GTE's SXY is the GPU's vertex word and its RGB the
         // colour word, both with nothing in the bits the packet leaves clear.
@@ -8662,7 +8668,7 @@ fn draw_cars<'a>(
         // mesh costs the same ~83k cycles at thirty pixels as it does filling
         // the screen. A split half keeps its own state and seat 0's sizes for
         // both cars (see `SPLIT_CAR_FAR_LOD`).
-        let depth = view.camera_space(ground).2;
+        let t = view.camera_space(ground);
         let (state, size) = if split_view() {
             (unsafe { &mut SPLIT_CAR_FAR_LOD[SPLIT_HALF][seat] }, 0)
         } else {
@@ -8670,7 +8676,7 @@ fn draw_cars<'a>(
         };
         let far = lod_far(
             state,
-            depth,
+            t.2,
             car_lod_enter_depth(size),
             car_lod_exit_depth(size),
         );
@@ -8697,7 +8703,6 @@ fn draw_cars<'a>(
         // so this runs before the car's transform is loaded into it.
         staged!(S_CAR_PROJECT, { pose_wheels(which, centres, &pose) });
         let view_rot = view.v.mul(&world);
-        let t = view.camera_space(car_ground(body));
         ActorTransform::at(Vec3World::from_raw(t.0, t.1, t.2))
             .with_rotation(view_rot)
             .load_gte();
