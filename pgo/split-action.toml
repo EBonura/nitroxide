@@ -1,0 +1,214 @@
+name = "nitroxide-split-action"
+title = "NitroXide: split-screen boost, flips and drifting"
+disc = ["../build/ship/NitroXide.cue"]
+pad = "dualshock"
+pad2 = "analog"
+max_ticks = 1600
+
+[[step]]
+wait = 440
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 120
+# Up wraps the initial car row to the rule row. Two left presses select a one-minute match.
+[[step]]
+press = ["up"]
+hold = 4
+wait = 8
+[[step]]
+press = ["left"]
+hold = 4
+wait = 8
+repeat = 2
+[[step]]
+checkpoint = "two-player-selection"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+wait = 24
+[[step]]
+checkpoint = "timed-kickoff"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+wait = 8
+[[step]]
+# The fly-over, skipped by holding X on either pad, then three, two, one.
+press = ["cross"]
+hold = 62
+wait = 200
+[[step]]
+press = ["r2"]
+other = { press = ["r2"] }
+hold = 20
+[[step]]
+checkpoint = "both-players-driving"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+
+# Three identical 160-field sequences. Both players boost and flip, then
+# slide in opposite directions and countersteer as they accelerate away.
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","cross"]
+other = { press = ["r2","circle","cross"] }
+hold = 12
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 4
+[[step]]
+press = ["r2","circle","up","cross"]
+other = { press = ["r2","circle","up","cross"] }
+hold = 6
+[[step]]
+checkpoint = "flip"
+golden = false
+# A bright exhaust core behind each car distinguishes both active controllers
+# from the same kickoff with either controller left idle.
+[[step.assert]]
+kind = "pixels"
+region = { x = 154, y = 99, w = 12, h = 18 }
+color = [255, 255, 255]
+color_tol = 24
+min_count = 8
+[[step.assert]]
+kind = "pixels"
+region = { x = 154, y = 220, w = 12, h = 18 }
+color = [255, 255, 255]
+color_tol = 24
+min_count = 8
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 12
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 8
+[[step]]
+press = ["r2","left","l1"]
+other = { press = ["r2","right","l1"] }
+hold = 60
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","right"]
+other = { press = ["r2","circle","left"] }
+hold = 30
+[[step]]
+checkpoint = "drift-1"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","cross"]
+other = { press = ["r2","circle","cross"] }
+hold = 12
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 4
+[[step]]
+press = ["r2","circle","up","cross"]
+other = { press = ["r2","circle","up","cross"] }
+hold = 6
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 12
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 8
+[[step]]
+press = ["r2","left","l1"]
+other = { press = ["r2","right","l1"] }
+hold = 60
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","right"]
+other = { press = ["r2","circle","left"] }
+hold = 30
+[[step]]
+checkpoint = "drift-2"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","cross"]
+other = { press = ["r2","circle","cross"] }
+hold = 12
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 4
+[[step]]
+press = ["r2","circle","up","cross"]
+other = { press = ["r2","circle","up","cross"] }
+hold = 6
+[[step]]
+press = ["r2","circle","up"]
+other = { press = ["r2","circle","up"] }
+hold = 12
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 8
+[[step]]
+press = ["r2","left","l1"]
+other = { press = ["r2","right","l1"] }
+hold = 60
+[[step]]
+press = ["r2","circle"]
+other = { press = ["r2","circle"] }
+hold = 14
+[[step]]
+press = ["r2","circle","right"]
+other = { press = ["r2","circle","left"] }
+hold = 30
+[[step]]
+checkpoint = "drift-3"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "presenting"
+window = 480
+min_changes = 220
+[[step.assert]]
+kind = "pc_not_stuck"
+window = 180
+[[step.assert]]
+kind = "audio"
+window = 480
+min_peak = 100
