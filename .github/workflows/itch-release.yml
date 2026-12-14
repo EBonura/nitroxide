@@ -45,6 +45,17 @@ jobs:
           GAMES_DIR: ${{ runner.temp }}/ps1-games
         run: make disc
 
+      - name: Keep link inputs for profile refreshes
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: nitroxide-link
+          path: |
+            game/target/mipsel-sony-psx/psoxide-pgo-maps/*.map
+            game/target/mipsel-sony-psx/release/nitroxide.exe
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Stage and validate the itch package
         id: package
         shell: bash
