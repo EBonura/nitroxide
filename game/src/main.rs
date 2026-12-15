@@ -125,6 +125,10 @@ const ROLL_RIGHT_BUTTON: u16 = button::R1;
 enum CardAsk {
     /// Nothing pending: the card was fine, absent, or not asked about yet.
     Idle,
+    /// The probe found no card header. Hold confirmation until presentation.
+    PendingDraw,
+    /// The warning was drawn, but the back buffer may still be hidden.
+    Presenting,
     /// The question is on screen and owns the pad.
     Asking,
     /// Cross was pressed: the card is being formatted and the settings saved
@@ -133,6 +137,15 @@ enum CardAsk {
     /// The player said no: settings stay in memory for this session and the
     /// card is left alone.
     Declined,
+}
+
+impl CardAsk {
+    fn active(self) -> bool {
+        matches!(
+            self,
+            Self::PendingDraw | Self::Presenting | Self::Asking | Self::Formatting
+        )
+    }
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -1215,7 +1228,7 @@ impl NitroXide {
     /// save runs over the following updates (`pump_card`), so the menu keeps
     /// drawing and the pads keep being read while the card works.
     fn save_settings(&mut self) {
-        if matches!(self.card_ask, CardAsk::Asking | CardAsk::Formatting) || self.card_saving {
+        if self.card_ask.active() || self.card_saving {
             return;
         }
         self.begin_card_job();
@@ -1269,7 +1282,7 @@ impl NitroXide {
                     Err(psx_mc::Error::NotFormatted) => {
                         self.card_saving = false;
                         self.settings_save_status = "";
-                        self.card_ask = CardAsk::Asking;
+                        self.card_ask = CardAsk::PendingDraw;
                         audio::ui(audio::Ui::Open);
                     }
                     Err(_) => self.card_job_failed(formatting, false),
@@ -1314,7 +1327,7 @@ impl NitroXide {
             return;
         }
         match settings_menu::format_action(
-            ctx.just_pressed(button::CROSS),
+            self.card_ask == CardAsk::Asking && ctx.just_pressed(button::CROSS),
             ctx.just_pressed(button::CIRCLE) || ctx.just_pressed(button::START),
         ) {
             settings_menu::FormatAction::Cancel => {
@@ -2835,7 +2848,7 @@ impl Scene for NitroXide {
         #[cfg(not(feature = "diag-audio-cost"))]
         audio::tick();
         self.pump_card(ctx);
-        if matches!(self.card_ask, CardAsk::Asking | CardAsk::Formatting) {
+        if self.card_ask.active() {
             self.card_answer(ctx);
             return;
         }
@@ -3579,11 +3592,19 @@ impl NitroXide {
         if let Some(sweep) = self.sweep {
             sweep::draw(Gpu::from_dma_mut(ctx.gpu_dma()), sweep.t);
         }
-        if matches!(self.card_ask, CardAsk::Asking | CardAsk::Formatting) {
+        if self.card_ask.active() {
             let display = self.display.as_ref().expect("display font");
             let hud = self.hud.as_ref().expect("hud font");
             let busy = self.card_ask == CardAsk::Formatting;
             Self::draw_card_prompt(display, hud, ctx.fb.draw_origin().1, busy);
+            // Updates can catch up before a draw. The first draw targets the
+            // back buffer. By the next draw that frame has been presented,
+            // so only a fresh Cross after that point can erase the card.
+            self.card_ask = match self.card_ask {
+                CardAsk::PendingDraw => CardAsk::Presenting,
+                CardAsk::Presenting => CardAsk::Asking,
+                other => other,
+            };
         }
         // One semi-transparent grey rectangle over the finished frame, HUD
         // and menus included, drawn immediate like the rest of the overlay

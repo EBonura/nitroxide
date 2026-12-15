@@ -53,10 +53,13 @@ wait = 12
 press = ["up"]
 hold = 4
 wait = 12
+# A second press 17 fields after Save can arrive as the card probe
+# completes, before the player sees the warning. It must not consent.
 [[step]]
 press = ["cross"]
 hold = 4
-wait = 30
+wait = 13
+repeat = 2
 [[step]]
 checkpoint = "format-question"
 golden = false

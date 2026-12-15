@@ -172,7 +172,7 @@ pub fn publish(game: &NitroXide, completed_tick: u32) {
         dirty: u32::from(game.settings_dirty),
         card_prompt: match game.card_ask {
             CardAsk::Idle => 0,
-            CardAsk::Asking => 1,
+            CardAsk::PendingDraw | CardAsk::Presenting | CardAsk::Asking => 1,
             CardAsk::Formatting => 2,
             CardAsk::Declined => 3,
         },
