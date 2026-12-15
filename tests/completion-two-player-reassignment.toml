@@ -103,6 +103,25 @@ checkpoint = "paused"
 golden = false
 [[step.assert]]
 kind = "not_flat"
+# At the first checkpoint the tile sweep can still cover the text.
+# Check both the PAUSED heading and the highlighted Resume row after it clears.
+[[step]]
+wait = 28
+[[step]]
+checkpoint = "pause-ready"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 106, y = 31, w = 100, h = 12 }
+color = [255, 255, 255]
+color_tol = 18
+min_count = 120
+[[step.assert]]
+kind = "pixels"
+region = { x = 84, y = 90, w = 81, h = 14 }
+color = [255, 255, 255]
+color_tol = 18
+min_count = 60
 [[step]]
 port = 2
 press = ["down"]
