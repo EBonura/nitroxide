@@ -2,6 +2,7 @@
 
 ## 0.6.3 | Release candidate
 
+- Player 2 can now toggle ball cam with Triangle during the kickoff fly-over, just like Player 1.
 - If a formatted card replaces a blank one while the warning is open, confirming cancels the save and leaves the replacement untouched. The prompt now shows that Player 1 answers it.
 - Either player can pause a split-screen race and open the controls page.
 - In split screen, tapping Cross while the other player is still holding Cross no longer skips a goal replay or kickoff fly-over. Each player has their own hold timer.

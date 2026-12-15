@@ -3255,6 +3255,11 @@ impl Scene for NitroXide {
                 if ctx.just_pressed(button::TRIANGLE) {
                     self.ball_cam[0] = !self.ball_cam[0];
                 }
+                // Both players can choose their camera during the fly-over.
+                // The Triangle edge is gone by the time driving resumes.
+                if self.two_player && ctx.just_pressed_for(1, button::TRIANGLE) {
+                    self.ball_cam[1] = !self.ball_cam[1];
+                }
                 // The fly-over before a kickoff: nothing in the match moves, and
                 // holding X for a second cuts it short, as with the replay.
                 if self.kick_intro > 0 {
@@ -3270,9 +3275,6 @@ impl Scene for NitroXide {
                 let input = Self::read_pad(&actions, deadzone, &ctx.pad, &ctx.pad_prev);
                 let was_celebrating = self.sim.goal_freeze > 0;
                 if self.two_player {
-                    if ctx.just_pressed_for(1, button::TRIANGLE) {
-                        self.ball_cam[1] = !self.ball_cam[1];
-                    }
                     let p2 = Self::read_pad(
                         &actions,
                         deadzone,
