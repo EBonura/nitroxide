@@ -1576,11 +1576,18 @@ impl NitroXide {
     /// One tick of the hold-X-to-skip ring, on either pad in a two-player game:
     /// true on the tick it completes. Use the match's sample for both pads.
     fn step_skip(&mut self, ctx: &Ctx) -> bool {
-        let two = self.two_player;
-        let held = ctx.is_held_for(0, button::CROSS) || (two && ctx.is_held_for(1, button::CROSS));
-        let pressed =
-            ctx.just_pressed(button::CROSS) || (two && ctx.just_pressed_for(1, button::CROSS));
-        self.skip.step(held, pressed)
+        let cross = |port| {
+            (
+                ctx.is_held_for(port, button::CROSS),
+                ctx.just_pressed_for(port, button::CROSS),
+            )
+        };
+        let p2 = if self.two_player {
+            cross(1)
+        } else {
+            (false, false)
+        };
+        self.skip.step_pads([cross(0), p2])
     }
 
     /// Back to the front end, with the highlight sweeping in from scratch.

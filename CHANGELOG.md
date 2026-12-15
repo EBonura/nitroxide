@@ -3,6 +3,7 @@
 ## 0.6.3 | Release candidate
 
 - Either player can pause a split-screen race and open the controls page.
+- In split screen, tapping Cross while the other player is still holding Cross no longer skips a goal replay or kickoff fly-over. Each player has their own hold timer.
 - Moving onto Save Settings and pressing Cross together now only highlights the row. Press Cross again to save.
 - Presses during the card check no longer count as permission to format. The warning must appear first.
 

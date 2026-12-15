@@ -10,38 +10,49 @@ const DRAIN: u8 = 5;
 /// How far along a hold is.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
 pub struct SkipHold {
-    ticks: u8,
+    ticks: [u8; 2],
 }
 
 impl SkipHold {
     pub const fn new() -> Self {
-        Self { ticks: 0 }
+        Self { ticks: [0; 2] }
     }
 
     /// One tick. `held` is the button down now, `pressed` that it went down
     /// this tick. A hold starts only on a press, so X that is already down as
-    /// the replay opens (the boost button, held through the goal) or still down
+    /// the replay opens (the jump button, held through the goal) or still down
     /// from the skip before does not skip what comes next. Returns true on the
     /// tick the ring completes.
     pub fn step(&mut self, held: bool, pressed: bool) -> bool {
-        if held {
-            if pressed || self.ticks > 0 {
-                self.ticks = (self.ticks + 1).min(SKIP_TICKS);
-            }
-        } else {
-            self.ticks = self.ticks.saturating_sub(DRAIN);
-        }
-        self.ticks >= SKIP_TICKS
+        self.step_pads([(held, pressed), (false, false)])
     }
 
-    /// Ticks the ring is filled, `0..=SKIP_TICKS`.
+    /// Each pad supplies its own (held, pressed) pair. A tap on one pad must
+    /// never arm a button held on the other since before the goal.
+    pub fn step_pads(&mut self, pads: [(bool, bool); 2]) -> bool {
+        for (ticks, (held, pressed)) in self.ticks.iter_mut().zip(pads) {
+            if !held {
+                *ticks = ticks.saturating_sub(DRAIN);
+            } else if pressed || *ticks > 0 {
+                *ticks = (*ticks + 1).min(SKIP_TICKS);
+            }
+        }
+        self.ticks() >= SKIP_TICKS
+    }
+
+    /// The shared ring shows whichever player is closer to skipping.
     pub const fn ticks(self) -> u8 {
-        self.ticks
+        let [a, b] = self.ticks;
+        if a > b {
+            a
+        } else {
+            b
+        }
     }
 
     /// How full the ring is, Q12.
     pub const fn q12(self) -> i32 {
-        self.ticks as i32 * 4096 / SKIP_TICKS as i32
+        self.ticks() as i32 * 4096 / SKIP_TICKS as i32
     }
 }
 
@@ -89,6 +100,32 @@ mod tests {
         let mut h = SkipHold::new();
         assert!(!h.step(true, false));
         assert_eq!(h.ticks(), 0);
+    }
+
+    #[test]
+    fn a_tap_cannot_arm_the_other_players_stale_hold() {
+        for stale in 0..2 {
+            let mut h = SkipHold::new();
+            for t in 0..=SKIP_TICKS {
+                let mut pads = [(true, false); 2];
+                pads[1 - stale] = (t == 5, t == 5);
+                assert!(!h.step_pads(pads));
+            }
+            assert_eq!(h.ticks(), 0);
+        }
+    }
+
+    #[test]
+    fn the_second_player_needs_their_own_full_hold() {
+        let mut h = SkipHold::new();
+        for t in 0..30 {
+            assert!(!h.step_pads([(true, t == 0), (false, false)]));
+        }
+        for t in 0..SKIP_TICKS {
+            let done = h.step_pads([(false, false), (true, t == 0)]);
+            assert_eq!(done, t == SKIP_TICKS - 1);
+        }
+        assert_eq!(h.q12(), 4096);
     }
 
     #[test]
