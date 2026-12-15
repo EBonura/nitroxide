@@ -4040,10 +4040,10 @@ o 17ce2242be9bd0d5 6495 8001ba5c nitroxide::draw::build_view::{closure#4} @nitro
 o cc5c4c15b41dcd65 28 80021fd8 <nitroxide::NitroXide>::start_demo
 o 5f6a0869c337cfa6 363 80022048 nitroxide::draw::project_car_animated
 o c56e20d12fc6da38 126 800225f4 <psx_pad::controllers::Controllers>::step::<psx_io::periph::ControllerPort> @psx_engine
-o 1fd88e06e8c89e83 337 800227ec <nitroxide::NitroXide>::settings_input
-o 59f2e8e99ca8c739 334 80022d30 <nitroxide_sim::Sim>::score
-o 28c0ff3f041e604e 313 80023268 core::str::slice_error_fail_rt
-o db8384dc1d57e351 2 8002374c core::str::slice_error_fail
+o c310792ea3cd76f9 319 800227ec <nitroxide::NitroXide>::settings_input
+o 59f2e8e99ca8c739 334 80022ce8 <nitroxide_sim::Sim>::score
+o 28c0ff3f041e604e 313 80023220 core::str::slice_error_fail_rt
+o c912a17eaeaa4b1b 20 80023704 core::result::unwrap_failed
 o db8384dc1d57e351 2 80023754 psx_rt::report_panic
 o 7cf00708ee3e061a 133 8002375c <nitroxide::draw::Builder>::emit_glow
 o d249e02bd119d2ba 76 80023970 psx_engine::ui::draw_shape_outline

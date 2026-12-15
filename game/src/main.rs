@@ -1069,10 +1069,12 @@ impl NitroXide {
         } else if down {
             row = (row + 1) % rows.len();
         }
+        self.settings = Some(row);
         if up || down {
             audio::ui(audio::Ui::Move);
+            // A navigation press must not also save the newly selected row.
+            return;
         }
-        self.settings = Some(row);
         let step = match settings_menu::action(rows[row], left, right, cross, back) {
             SettingsAction::Close => {
                 self.settings = None;
