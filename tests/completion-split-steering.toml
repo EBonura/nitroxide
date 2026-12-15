@@ -1,0 +1,167 @@
+name = "nitroxide-split-steering"
+title = "NitroXide: steering follows the swapped split views"
+pad = "dualshock"
+pad2 = "analog"
+max_ticks = 6100
+
+[[step]]
+wait = 440
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 120
+# Up wraps the initial car row to the rule row. Two left presses select a one-minute match.
+[[step]]
+press = ["up"]
+hold = 4
+wait = 8
+[[step]]
+press = ["left"]
+hold = 4
+wait = 8
+repeat = 2
+[[step]]
+checkpoint = "two-player-selection"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+wait = 24
+[[step]]
+checkpoint = "timed-kickoff"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+wait = 8
+[[step]]
+# The fly-over, skipped by holding X on either pad, then three, two, one.
+press = ["cross"]
+hold = 62
+wait = 201
+[[step]]
+press = ["r2"]
+other = { press = ["r2"] }
+hold = 20
+[[step]]
+checkpoint = "both-players-driving"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+# Locate P1 by its blue body. P2 paint varies with the garage timing.
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 80, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+min_count = 50
+[[step.assert]]
+kind = "pixels"
+region = { x = 128, y = 202, w = 64, h = 38 }
+color = [45, 115, 255]
+color_tol = 20
+max_count = 30
+[[step]]
+press = ["start"]
+hold = 4
+wait = 8
+[[step]]
+checkpoint = "paused"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+port = 2
+press = ["down"]
+hold = 4
+wait = 8
+[[step]]
+port = 2
+press = ["cross"]
+hold = 4
+wait = 8
+[[step]]
+checkpoint = "swapped-by-port-two"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "frame_diff"
+from = "paused"
+region = { x = 0, y = 0, w = 320, h = 240 }
+min_changed = 0.1
+[[step]]
+port = 2
+press = ["start"]
+hold = 4
+wait = 8
+[[step]]
+wait = 300
+[[step]]
+checkpoint = "before-orange"
+golden = false
+[[step]]
+port = 2
+press = ["r2", "left"]
+hold = 36
+[[step]]
+checkpoint = "orange-turn"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+# Steering should move the top camera. The idle view can still see the
+# opponent in the distance and the timer continues to run.
+[[step.assert]]
+kind = "frame_diff"
+from = "before-orange"
+region = { x = 0, y = 0, w = 320, h = 120 }
+min_changed = 0.50
+[[step.assert]]
+kind = "frame_diff"
+from = "before-orange"
+region = { x = 0, y = 120, w = 320, h = 120 }
+max_changed = 0.05
+
+# Turning left sends the ball pointer to the right. Throttle alone also
+# moves the view, so camera movement by itself cannot verify steering.
+[[step.assert]]
+kind = "pixels"
+region = { x = 290, y = 15, w = 30, h = 60 }
+color = [255, 222, 107]
+color_tol = 4
+min_count = 35
+
+# Wait for the orange car and its chase camera to settle before turning blue.
+[[step]]
+wait = 300
+[[step]]
+checkpoint = "before-blue"
+golden = false
+[[step]]
+press = ["r2", "right"]
+hold = 36
+[[step]]
+checkpoint = "blue-turn"
+golden = false
+[[step.assert]]
+kind = "frame_diff"
+from = "before-blue"
+region = { x = 0, y = 0, w = 320, h = 120 }
+max_changed = 0.05
+[[step.assert]]
+kind = "frame_diff"
+from = "before-blue"
+region = { x = 0, y = 120, w = 320, h = 120 }
+min_changed = 0.50
+# Turning right sends the lower pointer to the left.
+[[step.assert]]
+kind = "pixels"
+region = { x = 0, y = 130, w = 30, h = 60 }
+color = [255, 222, 107]
+color_tol = 4
+min_count = 35

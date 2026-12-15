@@ -15,6 +15,15 @@ The continuous solo chain navigates all six match rules, returns normally from e
 
 Port 2 is a separate boot fixture because the current runner fixes its connection at startup. Swapping sides changes screen assignment: port 1 still drives blue and port 2 still drives orange. The two-player journey checks each port after the swap as well as pause, result and menu return.
 
+Check the shipping disc directly with both controllers connected. These journeys use the visible game without the gate build's RAM receipts.
+
+```sh
+psoxide-gate run tests/completion-kickoff-camera.toml --disc path/to/NitroXide.cue --hardware real --no-hw --audit-pad
+psoxide-gate run tests/completion-split-steering.toml --disc path/to/NitroXide.cue --hardware real --no-hw --audit-pad
+```
+
+The steering journey checks both halves after port 2 swaps sides. Each controller turns in a different direction while the other car is idle. The ball pointer must move to the expected edge of the active view. Holding only the accelerator should fail both pointer checks even if the camera moves.
+
 Run `tests/completion-skip-holds.toml` on the shipping disc to check both controllers during the flyover and replay. A tap on port 2 must leave a carried port 1 press unarmed. Releasing and holding again on port 1 must still advance to kickoff.
 
 Practice preserves the selected time/goal rule and parks the opponent. The authored pause menu has Resume, Settings and Quit, plus Swap for two players. A fresh-match reset is reached through Quit and normal selection. These tests do not assume an unimplemented Restart row or an unlimited practice mode.
