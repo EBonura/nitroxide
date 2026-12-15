@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.3 | Release candidate
 
 - Either player can pause a split-screen race and open the controls page.
 - Moving onto Save Settings and pressing Cross together now only highlights the row. Press Cross again to save.

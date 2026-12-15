@@ -1,5 +1,9 @@
-NitroXide (PSX)  -  v0.6.2
+NitroXide (PSX)  -  v0.6.3
 ==========================
+
+In v0.6.3, either player can pause a split-screen race and view the controls.
+Press Cross separately after highlighting Save Settings. A press before the
+format warning appears cannot authorize formatting.
 
 A Rocket League-style rocket-car soccer game for the original PlayStation:
 drive, boost and score against the CPU, or with a friend in split-screen.
