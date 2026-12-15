@@ -1,0 +1,117 @@
+# Move onto Save Settings with Up + Cross, then confirm separately.
+# Send complete button pairs and keep long card waits in refreshes.
+name = "nitroxide-save-chord"
+title = "Sound persists only after a separate confirmation"
+pad = "dualshock"
+max_ticks = 2600
+card_observe = true
+memcard = "fresh"
+
+[[step]]
+wait = 440
+[[step]]
+checkpoint = "title-before-save"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+
+# SETTINGS is the fourth title row.
+[[step]]
+press = ["down"]
+hold = 4
+wait = 8
+repeat = 3
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 12
+[[step]]
+press = ["down"]
+hold = 4
+wait = 12
+[[step]]
+checkpoint = "sound-on"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+
+# Cross toggles Sound to OFF. Only Cross on Save Settings writes the card.
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 12
+[[step]]
+checkpoint = "sound-off-before-save"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "frame_diff"
+from = "sound-on"
+region = { x = 95, y = 64, w = 40, h = 16 }
+min_changed = 0.05
+[[step]]
+press = ["up"]
+hold = 4
+wait = 8
+repeat = 2
+[[step]]
+sync = "poll"
+press = ["up", "cross"]
+hold = 4
+[[step]]
+wait = 200
+[[step]]
+checkpoint = "navigate-without-save"
+golden = false
+[[step.assert]]
+kind = "card_unchanged"
+[[step]]
+card = { action = "snapshot" }
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 180
+[[step]]
+checkpoint = "explicit-save"
+golden = false
+[[step.assert]]
+kind = "card_writes"
+min_count = 1
+[[step]]
+card = { action = "snapshot" }
+[[step]]
+card = { action = "reboot" }
+
+[[step]]
+wait = 440
+[[step]]
+checkpoint = "title-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["down"]
+hold = 4
+wait = 8
+repeat = 3
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 12
+[[step]]
+press = ["down"]
+hold = 4
+wait = 12
+[[step]]
+checkpoint = "sound-off-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "frame_diff"
+from = "sound-off-before-save"
+region = { x = 95, y = 64, w = 40, h = 16 }
+max_changed = 0.01
+[[step]]
+card = { action = "snapshot" }
