@@ -62,6 +62,35 @@ pub fn ink_of(
     ink
 }
 
+/// Exact Kenney Pixel bounds for the live HUD. Every digit lights rows
+/// 1..8 and columns 1..advance. The clock separators and the "TO " prefix
+/// stay in those rows, and the final digit reaches the full text advance.
+/// For anything else let the caller measure the bitmap.
+#[inline]
+pub fn hud_number_ink(text: &str) -> Option<Ink> {
+    if !text.as_bytes().last()?.is_ascii_digit() {
+        return None;
+    }
+    let (mut right, digits) = match text.strip_prefix("TO ") {
+        Some(rest) => (14, rest),
+        None => (0, text),
+    };
+    for byte in digits.bytes() {
+        right += match byte {
+            b'1' => 4,
+            b'0' | b'2'..=b'9' | b'+' => 6,
+            b':' => 2,
+            _ => return None,
+        };
+    }
+    Some(Ink {
+        left: 1,
+        right,
+        top: 1,
+        bottom: 8,
+    })
+}
+
 /// Where to draw `text` so the middle of its ink is `(cx2, cy2) / 2`: the pen
 /// position `(x, y)`.
 pub const fn place(ink: Ink, cx2: i32, cy2: i32) -> (i32, i32) {
@@ -103,6 +132,24 @@ mod tests {
             }
         }
         all
+    }
+
+    #[test]
+    fn live_hud_bounds_match_kenney_pixel_rows() {
+        // The game only patches the K bitmap. Neither path uses that glyph.
+        for text in hud_strings() {
+            assert_eq!(
+                hud_number_ink(&text),
+                ink_in(&KENNEY_PIXEL, &text),
+                "{text}"
+            );
+        }
+        for text in ["100", "111", "101", "4294967295", "TO 100"] {
+            assert_eq!(hud_number_ink(text), ink_in(&KENNEY_PIXEL, text));
+        }
+        for text in ["", "FIRST TO", ":", "+", "TO ", " 1", "K1", "1:"] {
+            assert_eq!(hud_number_ink(text), None);
+        }
     }
 
     /// For each string, at 1x and 2x, in panels of every height the HUD has and

@@ -191,6 +191,21 @@ pub fn slanted_gradient(
     ));
 }
 
+/// Keep the general glyph scan out of the live number placement path.
+#[cold]
+#[inline(never)]
+fn measure_ink(face: &psx_font::BitmapFont, text: &str) -> Option<nitroxide_sim::ink::Ink> {
+    nitroxide_sim::ink::ink_of(
+        text,
+        face.glyph_h,
+        |c| i32::from(face.glyph_advance(c)),
+        |c, r| {
+            face.glyph_index(c)
+                .map_or(0, |i| face.glyph_row_packed(i, r))
+        },
+    )
+}
+
 /// Where to put the pen to draw `text` so the middle of its lit pixels, with
 /// the drop shadow left out, lands on `(cx2 / 2, cy2 / 2)`, at `q8` (Q8, 256 for
 /// the font's own size). Centring by the line cell or the advance puts a digit
@@ -204,17 +219,14 @@ pub fn ink_origin(
     cy2: i32,
     q8: i32,
 ) -> (i16, i16) {
-    use nitroxide_sim::ink::{ink_of, place, Ink};
+    use nitroxide_sim::ink::{hud_number_ink, place, Ink};
     let face = font.font();
-    let Some(ink) = ink_of(
-        text,
-        face.glyph_h,
-        |c| i32::from(face.glyph_advance(c)),
-        |c, r| {
-            face.glyph_index(c)
-                .map_or(0, |i| face.glyph_row_packed(i, r))
-        },
-    ) else {
+    let ink = if core::ptr::eq(face, &crate::hud_font::HUD_FONT) {
+        hud_number_ink(text)
+    } else {
+        None
+    };
+    let Some(ink) = ink.or_else(|| measure_ink(face, text)) else {
         return ((cx2 / 2) as i16, (cy2 / 2) as i16);
     };
     let s = |v: i32| (v * q8 + 128) >> 8;

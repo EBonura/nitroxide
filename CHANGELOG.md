@@ -2,6 +2,7 @@
 
 ## 0.6.3 | Release candidate
 
+- Scores, the clock and boost numbers take less time to draw during a match.
 - Player 2 can now toggle ball cam with Triangle during the kickoff fly-over, just like Player 1.
 - If a formatted card replaces a blank one while the warning is open, confirming cancels the save and leaves the replacement untouched. The prompt now shows that Player 1 answers it.
 - Either player can pause a split-screen race and open the controls page.

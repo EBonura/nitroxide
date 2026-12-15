@@ -69,12 +69,20 @@ max_count = 30
 [[step]]
 press = ["start"]
 hold = 4
-wait = 8
+wait = 48
 [[step]]
 checkpoint = "paused"
 golden = false
 [[step.assert]]
 kind = "not_flat"
+# Wait for the white PAUSED heading. During the entrance animation even a
+# blank panel passes not_flat and differs from the view after swapping.
+[[step.assert]]
+kind = "pixels"
+region = { x = 105, y = 30, w = 100, h = 15 }
+color = [255, 255, 255]
+color_tol = 20
+min_count = 300
 [[step]]
 port = 2
 press = ["down"]

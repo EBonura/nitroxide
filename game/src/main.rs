@@ -1837,7 +1837,6 @@ impl NitroXide {
                 } else {
                     pale
                 };
-                let cw = font.text_width(clock) as i16;
                 if s.clock > 0 && s.clock < 600 && !s.overtime {
                     // The last ten seconds: each second the clock jumps up in
                     // size and settles back.
