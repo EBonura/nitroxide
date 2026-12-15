@@ -3675,7 +3675,7 @@ impl NitroXide {
             font,
             cx,
             y + 88,
-            "X  FORMAT        O  NOT NOW",
+            "P1   X FORMAT     O NOT NOW",
             (146, 202, 255),
         );
     }

@@ -2,7 +2,7 @@
 
 ## 0.6.3 | Release candidate
 
-- If a formatted card replaces a blank one while the warning is open, confirming cancels the save and leaves the replacement untouched.
+- If a formatted card replaces a blank one while the warning is open, confirming cancels the save and leaves the replacement untouched. The prompt now shows that Player 1 answers it.
 - Either player can pause a split-screen race and open the controls page.
 - In split screen, tapping Cross while the other player is still holding Cross no longer skips a goal replay or kickoff fly-over. Each player has their own hold timer.
 - Moving onto Save Settings and pressing Cross together now only highlights the row. Press Cross again to save.
