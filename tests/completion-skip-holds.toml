@@ -1,0 +1,146 @@
+name = "nitroxide-skip-regression"
+title = "Independent skip holds"
+pad = "dualshock"
+pad2 = "analog"
+max_ticks = 1700
+
+[[step]]
+wait = 440
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 120
+# Up wraps the initial car row to the rule row. Two left presses select a one-minute match.
+[[step]]
+press = ["up"]
+hold = 4
+wait = 8
+[[step]]
+press = ["left"]
+hold = 4
+wait = 8
+repeat = 2
+[[step]]
+checkpoint = "two-player-selection"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+press = ["cross"]
+hold = 41
+wait = 0
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+press = ["cross"]
+hold = 30
+wait = 0
+checkpoint = "drain"
+# P1 has held Cross since selection. P2 only tapped it for four ticks.
+# The idle HOLD TO SKIP lettering should have returned to pale blue.
+
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 245, y = 184, w = 62, h = 12 }
+color = [190, 200, 222]
+color_tol = 16
+min_count = 75
+[[step]]
+press = ["cross"]
+hold = 37
+wait = 0
+checkpoint = "fly-over-still-playing"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 245, y = 184, w = 62, h = 12 }
+color = [190, 200, 222]
+color_tol = 16
+min_count = 75
+[[step]]
+wait = 245
+[[step]]
+press = ["triangle"]
+other = { press = ["r2", "circle"] }
+hold = 160
+wait = 0
+[[step]]
+wait = 180
+checkpoint = "second-player-goal"
+golden = false
+[[step.assert]]
+kind = "pixels"
+# Check the SCORED text independently of P2 paint.
+region = { x = 109, y = 34, w = 166, h = 20 }
+color = [220, 220, 198]
+color_tol = 37
+min_count = 190
+
+# Reverse the stale pad. P2 holds Cross from the goal through the replay.
+[[step]]
+port = 2
+press = ["cross"]
+hold = 180
+wait = 0
+checkpoint = "watching"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 20, y = 8, w = 36, h = 10 }
+color = [240, 240, 240]
+color_tol = 16
+min_count = 45
+[[step.assert]]
+kind = "pixels"
+region = { x = 245, y = 204, w = 62, h = 12 }
+color = [190, 200, 222]
+color_tol = 16
+min_count = 75
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+port = 2
+press = ["cross"]
+hold = 70
+wait = 0
+checkpoint = "still-watching"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 20, y = 8, w = 36, h = 10 }
+color = [240, 240, 240]
+color_tol = 16
+min_count = 45
+[[step.assert]]
+kind = "pixels"
+region = { x = 245, y = 204, w = 62, h = 12 }
+color = [190, 200, 222]
+color_tol = 16
+min_count = 75
+# An intentional new hold on P1 should skip the replay.
+[[step]]
+wait = 5
+[[step]]
+press = ["cross"]
+hold = 70
+wait = 0
+checkpoint = "next-kickoff"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 245, y = 184, w = 62, h = 12 }
+color = [190, 200, 222]
+color_tol = 16
+min_count = 75
