@@ -1,0 +1,83 @@
+name = "nitroxide-split-kickoff-camera"
+title = "NitroXide: Player 2 ball cam during kickoff"
+pad = "dualshock"
+pad2 = "analog"
+max_ticks = 1100
+
+[[step]]
+wait = 440
+[[step]]
+press = ["cross"]
+hold = 4
+wait = 120
+# Up wraps the initial car row to the rule row. Two left presses select a one-minute match.
+[[step]]
+press = ["up"]
+hold = 4
+wait = 8
+[[step]]
+press = ["left"]
+hold = 4
+wait = 8
+repeat = 2
+[[step]]
+checkpoint = "two-player-selection"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["cross"]
+other = { press = ["cross"] }
+hold = 4
+wait = 0
+[[step]]
+# Clear the transition and press Triangle on port 2 while the fly-over is active.
+wait = 24
+[[step]]
+wait = 14
+[[step]]
+port = 2
+press = ["triangle"]
+hold = 4
+wait = 8
+[[step]]
+press = ["cross"]
+hold = 62
+wait = 150
+checkpoint = "p2-only"
+golden = false
+[[step.assert]]
+kind = "pixels"
+# BALL CAM lettering on the left of this viewport.
+region = { x = 8, y = 98, w = 48, h = 10 }
+color = [146, 202, 255]
+color_tol = 16
+max_count = 8
+[[step.assert]]
+kind = "pixels"
+# BALL CAM lettering on the left of this viewport.
+region = { x = 8, y = 218, w = 48, h = 10 }
+color = [146, 202, 255]
+color_tol = 16
+min_count = 50
+[[step]]
+port = 2
+press = ["triangle"]
+hold = 4
+wait = 6
+checkpoint = "p2-off"
+golden = false
+[[step.assert]]
+kind = "pixels"
+# BALL CAM lettering on the left of this viewport.
+region = { x = 8, y = 98, w = 48, h = 10 }
+color = [146, 202, 255]
+color_tol = 16
+max_count = 8
+[[step.assert]]
+kind = "pixels"
+# BALL CAM lettering on the left of this viewport.
+region = { x = 8, y = 218, w = 48, h = 10 }
+color = [146, 202, 255]
+color_tol = 16
+max_count = 8
