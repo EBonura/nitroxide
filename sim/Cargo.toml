@@ -26,5 +26,8 @@ psx-settings = { path = "../.psoxide/sdk/crates/psx-settings", default-features 
 
 [dev-dependencies]
 psx-pad = { path = "../.psoxide/sdk/crates/psx-pad" }
+# Exercise the game's staged settings writes on RAM cards, without SIO.
+psx-mc = { path = "../.psoxide/sdk/crates/psx-mc", default-features = false }
+psx-settings = { path = "../.psoxide/sdk/crates/psx-settings", features = ["card"] }
 # The real HUD fonts, for the ink placement tests.
 psx-font = { path = "../.psoxide/sdk/crates/psx-font" }

@@ -15,6 +15,7 @@ dependencies = [
  "psx-font",
  "psx-fx",
  "psx-math",
+ "psx-mc",
  "psx-pad",
  "psx-settings",
 ]
@@ -74,6 +75,15 @@ name = "psx-math"
 version = "0.1.0"
 
 [[package]]
+name = "psx-mc"
+version = "0.1.0"
+dependencies = [
+ "psx-hw",
+ "psx-io",
+ "psx-math",
+]
+
+[[package]]
 name = "psx-pad"
 version = "0.1.0"
 dependencies = [
@@ -88,6 +98,7 @@ version = "0.1.0"
 dependencies = [
  "psx-display",
  "psx-math",
+ "psx-mc",
  "psx-pad",
 ]
 

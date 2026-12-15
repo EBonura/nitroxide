@@ -38,7 +38,9 @@ mod assets;
 mod audio;
 #[cfg(feature = "diag-audio-cost")]
 mod audio_cost;
+mod settings_card;
 mod settings_menu;
+use settings_card::{Plan, CARD_JOB_FRAMES, SETTINGS_FILE};
 use settings_menu::{Action as SettingsAction, SettingsRow};
 mod boost_meter;
 mod countdown;
@@ -83,11 +85,6 @@ const HUD_CLUT: Clut = Clut::new(512, 256);
 /// test would let noise on one enable the other. scaled_axis rather than a bare
 /// gate, so the wheel eases off centre instead of jumping straight to a quarter
 /// lock the moment the stick clears the zone.
-const SETTINGS_FILE: &str = "BESLES-00000NITRO01";
-const SETTINGS_TITLE: &str = "NitroXide Settings";
-/// Frames the settings save may queue: a format and the record's write.
-const CARD_JOB_FRAMES: usize =
-    psx_mc::FORMAT_FRAMES + psx_mc::queue_frames(psx_settings::MAX_RECORD_LEN);
 /// The settings save, run a card transaction at a time (see `pump_card`).
 static mut CARD_JOB: psx_mc::CardJob<CARD_JOB_FRAMES> = psx_mc::CardJob::new();
 /// The field-of-view row's values, a step at a time: horizontal degrees.
@@ -1261,24 +1258,14 @@ impl NitroXide {
         let stepped = job.step(&mut card, psx_rt::interrupts::vblank_count());
         match stepped {
             Ok(psx_mc::Step::NeedsPlan) => {
-                let profile = self.profile;
-                let planned = job.plan(|c| {
-                    if formatting {
-                        c.format()?;
-                    } else if !c.is_formatted()? {
-                        return Err(psx_mc::Error::NotFormatted);
-                    }
-                    psx_settings::save(c, SETTINGS_FILE, SETTINGS_TITLE, &profile).map_err(|e| {
-                        match e {
-                            psx_settings::CardError::Card(e) => e,
-                            psx_settings::CardError::Codec(_) => psx_mc::Error::BadContainer,
-                        }
-                    })
-                });
-                match planned {
+                match settings_card::plan(job, &self.profile, formatting) {
                     // The profile as of now is what is written: a change made
                     // while the frames go out marks it dirty again.
-                    Ok(()) => self.settings_dirty = false,
+                    Ok(Plan::Queued) => self.settings_dirty = false,
+                    // Keep Formatting active through this tick so Cross cannot
+                    // also select Save on the replacement card. card_answer
+                    // consumes this poll and dismisses the question.
+                    Ok(Plan::Canceled) => self.card_saving = false,
                     // A card that answers but holds no header: ask, do not
                     // format.
                     Err(psx_mc::Error::NotFormatted) => {
@@ -1320,23 +1307,28 @@ impl NitroXide {
         }
     }
 
+    fn cancel_card_save(&mut self) {
+        self.card_ask = CardAsk::Declined;
+        self.settings_save_status = "CANCELED";
+        audio::ui(audio::Ui::Back);
+    }
+
     /// The player's answer to the format question: Cross formats the card and
     /// saves, Circle or Start cancels this save request. Another explicit
     /// Save Settings selection can retry it. The format itself is
     /// `pump_card`'s, a frame at a time, with the notice up until it is done.
     fn card_answer(&mut self, ctx: &Ctx) {
         if self.card_ask == CardAsk::Formatting {
+            if !self.card_saving {
+                self.cancel_card_save();
+            }
             return;
         }
         match settings_menu::format_action(
             self.card_ask == CardAsk::Asking && ctx.just_pressed(button::CROSS),
             ctx.just_pressed(button::CIRCLE) || ctx.just_pressed(button::START),
         ) {
-            settings_menu::FormatAction::Cancel => {
-                self.card_ask = CardAsk::Declined;
-                self.settings_save_status = "CANCELED";
-                audio::ui(audio::Ui::Back);
-            }
+            settings_menu::FormatAction::Cancel => self.cancel_card_save(),
             settings_menu::FormatAction::Confirm => {
                 audio::ui(audio::Ui::Select);
                 self.card_ask = CardAsk::Formatting;
