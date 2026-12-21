@@ -1,4 +1,5 @@
 # psoxide-pgo layout 1
+# psoxide-pgo searched: method conflict passes 3
 # features: (default)
 # variant: off
 # Per-word counts over the gameplay polls (w index:count) and the direct
@@ -3953,3 +3954,238 @@ f e306183dc040ccda 35 psx_rt::present::wait_drawn_idle_on::<psx_rt::present::Har
 w 0:2991 1:2991 2:2991 3:2991 4:2991 5:2991 6:2991 7:2991 8:2991 9:2991 10:2991 11:18755581 12:18755581 13:18755581 14:18755581 15:2990
 w 16:2990 17:2990 18:2990 19:2990 20:18752591 21:18752591 22:18752591 23:18752591 24:18752591 25:18752591 26:18752591 27:18752591 28:18752591 31:2990 32:2990 33:2990
 w 34:2990
+# placement: psoxide-pgo search, method conflict share 0.999 passes 3 top 64 offsets 6: 1692 window replays, 35 moves kept, objective 5.9954 -> 5.1287
+# placement windows: heavy (weight 4), train (weight 1), wall (weight 1)
+s 80010410
+o 3248ad326c2943b1 10 80010410 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#0}> @nitroxide
+o 78094dc2ccb7ccec 11 80010438 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#2}> @nitroxide
+o 78094dc2ccb7ccec 11 80010464 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#4}> @nitroxide
+o bdcdca3b28f30b8a 489 80010490 nitroxide_sim::car_contact
+o a0592d0b442b590a 79 80010c34 <psx_sfx::mixer::Mixer<5>>::update::<nitroxide::audio::SpuHw> @nitroxide
+o 8266ceb2eba803e4 149 80010d70 <psx_sfx::space::Curve>::level
+o 83783a5ef752f9a6 27 80010fc4 psx_io::gpu::settle_busy_gpu_channel
+o f8c100b1b8798bf5 309 80011030 <nitroxide::draw::Builder>::clip_edge
+o 1203473ced2b8d53 298 80011504 <nitroxide::draw::Builder>::draw_wall_jobs
+o 6327c5c2fc2aff94 1020 800119ac nitroxide::audio::start
+o 3dc6dc0b6c2bbe2f 41 8001299c <nitroxide_sim::Sim>::finished
+o 0a20e393a4e4a251 113 80012a40 <nitroxide_sim::camera::Limits>::new
+o 443c017547fb03c0 2 80012c04 __psx_rt_jump_on_stack
+o 9ef5b8c9b8178f8e 89 80012c0c <nitroxide::draw::Builder>::emit
+o a633cea320d2aaab 247 80012d70 __psx_rt_exception_handler
+o 11f13322108a7f04 835 8001314c nitroxide_sim::replay::goal_shot
+o 00a312fd3b9b277f 4816 80013e58 nitroxide::draw::build_view::{closure#5} @nitroxide
+o db8384dc1d57e351 2 80018998 core::option::unwrap_failed
+o a537867d92a5c809 357 800189a0 psx_pad::poll_state::<psx_io::periph::ControllerPort> @psx_engine
+o 341f1c63477774f2 11 80018f34 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>>::pause @psx_cdstream
+o 7a67d3756bfa4229 1558 80018f60 nitroxide::audio::place
+o 9c745545e63276eb 14 8001a7b8 nitroxide::draw::init_view
+o 1a4b655975ae6f65 273 8001a7f0 nitroxide_sim::camera::rays
+o e041e1c77e39a62f 10 8001ac34 core::panicking::panic_fmt
+o 99bf023931aaf214 1326 8001ac5c <nitroxide_sim::Sim>::drive_ai
+o db8384dc1d57e351 2 8001c114 core::str::slice_error_fail
+o 95cb0b744b5a3ec0 220 8001c11c <nitroxide::NitroXide>::read_pad
+o ee002b600c0f7a11 167 8001c48c nitroxide::draw::thin_quad_faded
+o aeb49e1a09ace95c 6 8001c728 core::panicking::assert_failed::<usize, usize> @core
+o ac11787fcc9ae8ab 516 8001c740 <nitroxide::draw::Builder>::draw_pieces
+o 48bb222c9f7bf2eb 24 8001cf50 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>>::finish @psx_cdstream
+o 3197c26e5297003b 875 8001cfb0 <nitroxide::draw::Builder>::tracks
+o 3a2a18d3077b9356 15 8001dd5c <psx_vram::TexturePage>::uv_word
+o cf43a59172afd245 133 8001dd98 <nitroxide::draw::Builder>::emit_glow
+o 25314201defd4855 237 8001dfac <nitroxide::draw::Builder>::puffs
+o 1ace7e30c061100b 22 8001e360 <psx_cdstream::console::Mmio as psx_cdstream::hw::CdHw>::finish_response @psx_cdstream
+o 0e3f118612958cdd 2 8001e3b8 psx_rt::halt
+o a80edd0c46f3d51c 32 8001e3c0 psx_gpu::gpu::draw::<psx_gpu::prim::QuadFlat> @psx_gpu
+o 37b557bda3478329 854 8001e440 nitroxide_sim::replay::direct
+o 23cc0e10e23a2a82 2422 8001f198 nitroxide::audio::update
+o 6e287e210ff7191f 59 80021770 psx_gpu::gpu::set_draw_mode
+o 217d2c2183f0b6bc 672 8002185c nitroxide::draw::track_tick
+o d255a7d6d9a11697 5 800222dc core::panicking::panic
+o 8c31b6d9c802e2e1 51 800222f0 psx_math::fmt::clock_dec
+o 9ede780ad368f5e8 121 800223bc <psx_pad::controllers::Controllers>::step::<psx_io::periph::ControllerPort> @psx_engine
+o 3aaf66715ffc4d13 5 800225a0 core::panicking::panic_const::panic_const_div_by_zero
+o da47cdf1a55a4382 475 800225b4 <nitroxide::draw::Builder>::goal_quad
+o bfd3c366b2d182e1 124 80022d20 <psx_font::FontAtlas>::text_width
+o fdee367c29abd32d 18 80022f10 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#5}> @nitroxide
+o 48b8237e7ad9f010 13 80022f58 <core::fmt::Arguments as core::fmt::Display>::fmt
+o f39a188ab77c2b90 12 80022f8c core::option::expect_failed
+o c51c11623e3a0db1 149 80022fbc <nitroxide::draw::Builder>::glow_quad
+o ebe9205641bc0124 434 80023210 nitroxide_sim::camera::pivot
+o cbbab50cc983de79 545 800238d8 psx_engine::ui::linked_focus_bounds
+o d794756fd00e0673 444 8002415c <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::perform_action @nitroxide
+o a341be86ee402bdb 32 8002484c <psx_rt::present::Presenter>::new
+o badaa1e64a9c7b01 1729 800248cc nitroxide::draw::build_view::{closure#6} @nitroxide
+o 6c4a66de5a16fac1 22 800263d0 psx_cdstream::console::leave::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>> @psx_cdstream
+o 99ee76a74e0dd58a 273 80026428 <psx_font::FontAtlas>::draw_text_with_spacing
+o db8384dc1d57e351 2 8002686c psx_rt::report_panic
+o e728d4d5f30e2ba8 467 80026874 <nitroxide::draw::Builder>::track_chunk
+o ef99681f7272a839 16 80026fc0 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::end_stop
+o 93b8a4c106a1eb12 4933 80027000 <nitroxide::NitroXide as psx_engine::scene::Scene>::update
+o e504361e3dd86ce5 59 8002bd14 psx_math::color::lerp_rgb
+o 77a4c0fb417bf1b2 5494 8002be00 <nitroxide::NitroXide>::draw_overlay_scene
+o 2f2a3a210622a8f6 364 800313d8 nitroxide_sim::replay::apply
+o e514bd6296c0152e 21 80031988 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::begin_stop
+o 8b348c230e2f92ad 1113 800319dc <nitroxide::draw::Builder>::car_flame
+o 377972c67ad17cee 75 80032b40 <i32 as core::fmt::Debug>::fmt
+o 15583375a4a6710a 5653 80032c6c <psx_engine::app::App>::run_scheduled::<psx_engine::game_app::GameApp<nitroxide::NitroXide>> @nitroxide
+o 58b8b984770f098f 59 800384c0 <psx_mc::Card<psx_mc::job::Staged<70>>>::free_blocks_in @nitroxide
+o f153492cce71e8f0 73 800385ac <psx_rt::present::Presenter>::begin_frame
+o f2c180f73d0c0b27 17 800386d0 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<usize, nitroxide::draw::draw_trophy::{closure#1}> @nitroxide
+o 0efd0c92dcda91ee 443 80038714 <nitroxide_sim::Car>::basis
+o 29ac4b115ffd9d73 29 80038e00 main
+o 51f1015faad8b95b 4760 80038e74 <nitroxide_sim::Sim>::tick_car
+o 44104ee7a9fe811b 17 8003d8d4 <psx_io::cd::xa::Engine>::stop::<psx_io::periph::Cd> @psx_io
+o ffc374a584a36689 122 8003d918 <nitroxide::draw::Builder>::quad_tex_projected
+o 809173202f9affcf 111 8003db00 core::unicode::unicode_data::grapheme_extend::lookup_slow
+o 00bd581881197ae7 636 8003dcbc <psx_engine::app::App>::present_pending::<psx_engine::game_app::GameApp<nitroxide::NitroXide>> @nitroxide
+o 65d7097352a5e50a 13 8003e6ac <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>>::fail @psx_cdstream
+o a67d4a065849a174 762 8003e6e0 nitroxide::countdown::draw_in
+o a6a06650a5647b35 26 8003f2c8 <nitroxide::NitroXide>::start_demo
+o 6dcc8889456a84ab 123 8003f330 <nitroxide::draw::Builder>::fx_sprite
+o c494a35ee1f6f464 41 8003f51c psx_gpu::gpu::draw::<psx_gpu::prim::QuadGouraud> @nitroxide
+o 6ace3775f03c782f 329 8003f5c0 <nitroxide::draw::Builder>::fx_streak
+o 5725b880fd22ed67 119 8003fae4 <nitroxide::NitroXide>::end_demo
+o a94baa3a9ad2c32c 24 8003fcc0 psx_math::fmt::u32_dec
+o 49a009dd3e0607b2 36 8003fd20 <core::fmt::Formatter>::pad_integral::write_prefix
+o d225e68ff56b6ef9 259 8003fdb0 nitroxide_sim::nearest_arena_wall
+o b73527f394d364cd 12 800401bc psx_io::cd::ack_all_and_reset_parameters
+o ab3c964145b3456a 123 800401ec <nitroxide::draw::Builder>::quad_biased
+o 66e232e4f28ef153 10 800403d8 __psx_rt_call_on_stack
+o cff96db272e6c59d 109 80040400 <nitroxide::draw::Builder>::flush_goal_jobs
+o bc242a4ca512e314 15 800405b4 __psx_rt_dispatch_update
+o ff24c84ca5136afc 29 800405f0 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<usize, nitroxide::draw::draw_cars::{closure#0}> @nitroxide
+o e306183dc040ccda 35 80040664 psx_rt::present::wait_drawn_idle_on::<psx_rt::present::Hardware> @psx_rt
+o 4e6af674c823caf9 14 800406f0 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#3}> @nitroxide
+o 7022320b57a1c91f 5 80040728 core::panicking::panic_const::panic_const_div_overflow
+o 7536b66587327eac 85 8004073c psx_pad::pad_exchange::<psx_io::periph::ControllerPort> @psx_pad
+o 9e8dc54ef83f52b7 293 80040890 nitroxide_sim::camera::escape
+o 682602c7ab05db82 96 80040d24 <psx_mc::fs::DataWriter>::push::<psx_mc::job::Staged<70>> @nitroxide
+o 5c4952e69dfa0942 90 80040ea4 psx_math::sincos::atan2_q12_fine
+o d81713b8b5af954e 25 8004100c psx_engine::ui::shape_edge_point
+o b930432fe1d9ed42 4129 80041070 nitroxide::draw::build_view
+o 5b55e730407f1d04 15 800450f4 core::panicking::panic_bounds_check
+o 8f5cfcad70a1e011 473 80045130 nitroxide_sim::ball_friction
+o e15f72c25051cd0e 17 80045894 <psx_io::periph::ControllerPort as psx_io::controller_port::Transport>::cs_high_gap @psx_pad
+o 8f55a35909d5b953 150 800458d8 nitroxide::fx::ink_origin
+o 0fb93c3f8085328a 111 80045b30 <psx_io::cd::reader::SectorReader>::ack_unexpected
+o c80a906ec0ad7d60 1161 80045cec <nitroxide::draw::Builder>::clip_wall
+o a39f42b45124062e 185 80046f10 <nitroxide::boost_meter::Meters>::track
+o 4754c9130c4ad544 27 800471f4 <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::flow_index_for_scene_state @nitroxide
+o b0ffbec666650cb0 84 80047260 <nitroxide::draw::Builder>::queue_goal_job
+o 810d7549ec0703d2 25 800473b0 psx_io::gpu::write_commands_when_ready_slow
+o aeb31cd318d5859d 19 80047414 psx_rt_fatal_fault
+o bd6c6cc35f6cee88 220 80047460 <nitroxide::draw::Builder>::underdraw_edge
+o e441962613e584a0 1989 800477d0 nitroxide::draw::render_view
+o 269ab9f55247d6e7 27 800496e4 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::look_pause
+o c2c43326647b79b1 361 80049750 nitroxide::draw::project_car_animated
+o 87e017ec4a70460c 140 80049cf4 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>>::stopped @psx_cdstream
+o 2454daa91ac0f135 533 80049f24 <nitroxide::draw::Builder>::floor_tile_far::<true> @nitroxide
+o 78c3981ca0745a1f 110 8004a778 nitroxide_sim::camera::slack_at
+o 543b8e47d6d0d16a 885 8004a930 nitroxide::draw::lamp_light
+o c3e3ab182cab713e 64 8004b704 <nitroxide::NitroXide>::to_results
+o d511299c28bd2e30 6435 8004b804 nitroxide::draw::build_view::{closure#4} @nitroxide
+o 8edd3ee34fe044ac 93 80051c90 <psx_mc::Card<psx_mc::hardware::HardwareCard<&mut psx_io::periph::ControllerPort>>>::chain @nitroxide
+o c4e57b01d371bc51 255 80051e04 nitroxide_sim::plane_axes
+o 09e6fd9d57934b14 80 80052200 psx_rt::cache::wait_for_quiet::<psx_rt::cache::HwBus> @psx_rt
+o 36112efac571dd8a 1714 80052340 <nitroxide::NitroXide>::draw_hud
+o 78a532c33b7aa7a1 124 80053e08 psx_engine::ui::draw_focus_ring
+o 1a4c2ce95bbf74d0 112 80053ff8 <nitroxide::draw::Builder>::walls::{closure#1} @nitroxide
+o 6f34330e3f9327db 16 800541b8 psx_core::fnv::of_ram
+o 18feab57a0580900 516 800541f8 <psx_sfx::mixer::Mixer<5>>::tick::<nitroxide::audio::SpuHw> @nitroxide
+o fc401a0062528f29 1007 80054a08 <nitroxide::draw::Builder>::banner
+o dc8c91bf5bfd0412 42 800559c4 psx_io::cd::read_response_fifo
+o d4d46aa64750cfa1 1213 80055a6c nitroxide::draw::build_view::{closure#3} @nitroxide
+o 4ecd9597e97db322 196 80056d60 psx_rt::entry::gpu_entry_state
+o 823c2bd51c33491e 8 80057070 psx_cdstream::console::enter::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>> @psx_cdstream
+o 48352f5ecaaf656a 201 80057090 nitroxide::fx::arc
+o a9c7e195cd5c2770 20 800573b4 <core::fmt::builders::PadAdapter as core::fmt::Write>::write_fmt @core
+o 01939ee583b9125f 15 80057404 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::draw_trophy::{closure#2}> @nitroxide
+o 4e6af674c823caf9 14 80057440 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#6}> @nitroxide
+o 95ba79581e6b58c7 493 80057478 psx_cdstream::console::on_cd_interrupt
+o 6b5df2ca0b4ecac0 489 80057c2c nitroxide::draw::draw_far_car
+o 3d031bc3ba524ab9 12 800583d0 <psx_spu::Voice>::new
+o 05605602f9de85d6 439 80058400 <nitroxide::draw::Builder>::flame_streak
+o c0db9554c3d6fc46 403 80058adc psx_engine::ui::draw_shape_node
+o 2a94c6f933c25846 197 80059128 nitroxide::draw::look_at
+o 654aca53f14f6419 17 8005943c <psx_io::cd::xa::Player>::set_volume
+o 94fd0908f86c458a 553 80059480 <psx_gte_core::math::Mat3I16>::mul
+o 4cd7739c7c0312f9 339 80059d24 <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::resolved_focus @nitroxide
+o e547cde7017d075c 22 8005a270 psx_engine::transitions::draw_fullscreen
+o 85164c248f1792d0 842 8005a2c8 <nitroxide::NitroXide>::update_replay
+o a963e426330203b7 207 8005aff0 <nitroxide::NitroXide>::draw_controls
+o 8fd60dcfc0876e9a 56 8005b32c <psx_io::cd::xa::Engine>::poll_stopping::<psx_io::periph::Cd> @psx_io
+o 1782bbc12894331a 30 8005b40c <psx_fx::playlist::Playlist>::advance
+o 96369e9c70013332 100 8005b484 <nitroxide::NitroXide>::apply_arena
+o d783970dfb7a91d4 26 8005b614 psx_gpu::gpu::draw::<psx_gpu::prim::FillRect> @psx_gpu
+o aae91757d941feac 1031 8005b67c <nitroxide::NitroXide>::draw_now_playing
+o 2eb99e4c3012d424 28 8005c698 psx_io::cd::finish_failed_polled_command
+o ad54a9b2868c56bf 2047 8005c708 <nitroxide::draw::Builder>::clip_piece
+o e2b74eb32c2549d8 40 8005e704 core::panicking::assert_failed_inner
+o 036ca3058cd618af 2521 8005e7a4 <nitroxide_sim::Sim>::advance
+o 3fe12faa14ba2b72 274 80060f08 nitroxide::countdown::ink_origin
+o 2e61d55952900c19 336 80061350 <nitroxide::draw::Builder>::conform_tile
+o 9c8404f1800842c1 12 80061890 <psx_engine::app::App>::run_with_flow::<nitroxide::NitroXide>::{closure#0} @nitroxide
+o cf30f4c551f3563e 450 800618c0 <nitroxide::feedback::Feedback>::car_effects
+o 7f4d716f4a994041 146 80061fc8 psx_engine::ui::node_resolved_inner
+o 252feb2d33623f06 199 80062210 <nitroxide::draw::Builder>::floor_tile_far::<false> @nitroxide
+o 961ab338f3ed2e91 49 8006252c <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::state_ref_at @nitroxide
+o fab99c6534cfa167 506 800625f0 <nitroxide::draw::Builder>::goal_quad_tex
+o f20b2092ca5be6d4 206 80062dd8 psx_engine::ui::node_resolved_memo
+o af6f821d711dd397 1140 80063110 <nitroxide::draw::Builder>::burst
+o 541a577667a12958 25 800642e0 psx_pad::command_byte_failed::<psx_io::periph::ControllerPort> @psx_pad
+o b43ca914ee60a48b 11 80064344 memmove
+o cd9c38c3528382ae 84 80064370 <psx_mc::fs::DataWriter>::finish::<psx_mc::job::Staged<70>> @nitroxide
+o 36ae3068a7a6a33b 1929 800644c0 nitroxide::draw::build_view::{closure#2} @nitroxide
+o 23c969034dabfa18 118 800662e4 nitroxide_sim::replay::car_at
+o 2b709a319e2cb349 1038 800664bc <nitroxide::draw::Builder>::lines
+o 39df384e09d7bfb6 67 800674f4 core::slice::index::slice_index_fail
+o b653b10c103858a4 79 80067600 <nitroxide::draw::Builder>::queue_floor_quad
+o 70c7420b9a6173ac 49 8006773c <nitroxide::music::Music>::cycle_track
+o ee934b89988030d1 479 80067800 <nitroxide::feedback::Feedback>::update
+o a882abd71d19619a 333 80067f7c <psx_font::FontAtlas>::upload
+o 0d827948e45d03c7 16 800684b0 <psx_fx::playlist::Playlist>::skip_back
+o a7652a0aec938a4a 609 800684f0 <nitroxide::draw::Builder>::pad_burst
+o 244af68b6e2e05a1 312 80068e74 nitroxide::draw::set_seat_paints
+o e45e2ad23d4b0b96 295 80069354 <nitroxide::NitroXide>::draw_goal_banner
+o a0956e4e13210e79 200 800697f0 <nitroxide::draw::Builder>::goal_reach
+o 1a1283b0ab56341e 666 80069b10 <psx_engine::music::MusicPlayer>::update
+o 8a0710c7bcbc019e 58 8006a578 <psx_io::cd::reader::SectorReader>::stop
+o 904bf3ceeb2d8b54 35 8006a660 psx_gpu::gpu::draw::<psx_gpu::prim::TriGouraud> @psx_gpu
+o ddde7f1de21cc835 25 8006a6ec <psx_io::cd::xa::Engine>::reach_end::<psx_io::periph::Cd> @psx_io
+o 6f0445f92e56400c 322 8006a750 <psx_engine::transform::ActorTransform>::load_gte
+o 5df9709b0eabda0c 406 8006ac58 <nitroxide::NitroXide>::demo_show
+o d8a05abb9a06fec2 12 8006b2b0 <&dyn core::fmt::Debug as core::fmt::Debug>::fmt @core
+o 93ce3175a4c4770f 266 8006b2e0 compiler_builtins::mem::memmove
+o c3bf1cb535bcb2d7 62 8006b708 <psx_engine::game_app::GameApp<nitroxide::NitroXide>>::tag_at @nitroxide
+o c5a901bb996816fa 356 8006b800 <nitroxide_sim::replay::Recorder>::push
+o 90c064ad89f23cd2 600 8006bd90 psx_engine::ui::draw_transformed_text_paint
+o 431e73022a1f60c4 21 8006c6f0 psx_io::cd::drain_response_limited
+o 47a59d8b6a13e809 67 8006c744 psx_pad::pad_begin::<psx_io::periph::ControllerPort> @psx_pad
+o 33d82c30d87d5845 49 8006c850 <psx_mc::Card<psx_mc::job::Staged<70>>>::write_dir @nitroxide
+o d62ce23347c78ac0 659 8006c914 <nitroxide::draw::Builder>::shadow
+o 4b0f72c9c1e4e37b 299 8006d360 <psx_engine::ui::UiShapeColors>::new
+o 8b904e88138a7953 5 8006d80c core::panicking::panic_const::panic_const_rem_by_zero
+o 79a228343a882f19 996 8006d820 <nitroxide_sim::Sim>::collide_car_ball
+o 65729def56a70f41 36 8006e7b0 psx_cdstream::console::publish::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio, 5, 8>> @psx_cdstream
+o 8ccefb0acc85a4d2 471 8006e840 nitroxide_sim::confine
+o 78add262442f3614 513 8006ef9c <char as core::fmt::Debug>::fmt
+o 6d2a6e9ec43bd5d8 40 8006f7a0 <psx_cdstream::console::Mmio as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
+o b956561090cb4ad0 65 8006f840 psx_io::gpu::kick_draw_done_list
+o 0ff63deb9dbd53f1 17 8006f944 psx_io::cd::xa::set_mixer
+o 82a269c48f2e64ec 160 8006f988 memcpy
+o 75189c87e9b0c808 403 8006fc08 <psx_font::FontAtlas>::draw_text_scaled_with_spacing_q8
+o eb07eb2de58dc4d6 402 80070254 <nitroxide::draw::Builder>::sweep_wall_jobs
+o 8b4cc3d22fb54c77 402 8007089c <nitroxide::NitroXide>::draw_skip_hint
+o d1e167540ce16ba3 436 80070ee4 <psx_engine::game_app::GameApp<nitroxide::NitroXide> as psx_engine::scene::Scene>::init @nitroxide
+o 0829fb1302f9aad5 40 800715b4 <core::fmt::builders::PadAdapter as core::fmt::Write>::write_char
+o 7fb5acfcdc2bf159 127 80071654 <nitroxide::draw::Builder>::quad_tex
+o fd412e8753006ac0 78 80071850 core::slice::memchr::memchr_aligned
+o 1097d43eae789b40 382 80071988 nitroxide::draw::submit_car_faces
+o af1f62ea79b4f1fd 657 80071f80 psx_engine::transitions::render_transition_overlay
+o 348f3f2a57eac3ec 47 800729c4 psx_gpu::gpu::draw::<psx_gpu::prim::QuadTexturedMaterial> @psx_gpu
+o 2b806f1aca96c78b 106 80072a80 <nitroxide::draw::Builder>::victory_fx
+o a5519af1e5bc8eb3 748 80072c28 psx_engine::ui::resolved_from_parent
+o e19d8dd68c7a23ec 130 800737d8 <u32 as core::fmt::Display>::fmt
+o 5c0f9a190e9622fd 39 800739e0 <psx_rt::scratchpad::ScratchpadStack<72, 1024>>::stack_entry::<(), nitroxide::draw::build_view::{closure#1}> @nitroxide
+o bfaa053a373a481f 512 80073a7c <psx_engine::ui::UiAffine>::subrect
+o c93bbca2acf90b38 467 8007427c <nitroxide::NitroXide>::start_match
+o c4888ba0ca26177b 129 800749c8 nitroxide::draw::clip_x
