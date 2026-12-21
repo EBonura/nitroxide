@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.6.3 | Release candidate
+## 0.6.4 | 2026-12-21
+
+- Rebuilt the PS1 disc with PSoXide be8e3f736. No new gameplay features in this maintenance release.
+
+## 0.6.3
 
 - Scores, the clock and boost numbers take less time to draw during a match.
 - Player 2 can now toggle ball cam with Triangle during the kickoff fly-over, just like Player 1.
