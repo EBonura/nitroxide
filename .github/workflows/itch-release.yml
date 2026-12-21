@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Check PSoXide project inputs
-        uses: EBonura/PSoXide/.github/actions/verify@7d452fc13b9ad1d9ac2c73ad0428c539a0c01edf
+        uses: EBonura/PSoXide/.github/actions/verify@7dc119e60bd04670544daa43206feeafc04dc9bc
       - name: Install the pinned Rust toolchain
         run: rustup show
 
@@ -109,11 +109,11 @@ jobs:
           retention-days: 30
 
       - name: Validate destination and optionally publish
-        uses: EBonura/PSoXide/.github/actions/itch-publish@9c9fc9bfd6f32e9fe63e372e3a3e43f0c7795588
+        uses: EBonura/PSoXide/.github/actions/itch-publish@7dc119e60bd04670544daa43206feeafc04dc9bc
         with:
           source-dir: build/itch
           target: bonnie-studios/nitroxide:psx
           user-version: ${{ steps.package.outputs.version }}
-          publish: ${{ github.ref_type == 'tag' || inputs.publish }}
+          publish: ${{ github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && inputs.publish) }}
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
